@@ -17,5 +17,9 @@ let package = Package(
                 .embedInCode("standard.flf")
             ]
         ),
+        .testTarget(
+            name: "FigletTests",
+            dependencies: ["Figlet"]
+        ),
     ]
 )

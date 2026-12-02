@@ -10,9 +10,17 @@
 //
 //===--------------------------------------------------------------------
 
-public struct Figlet {
+public enum Figlet {
     /// The standard FIGlet font, embedded in the binary at build time.
-    private static let font = Font(String(decoding: PackageResources.standard_flf, as: UTF8.self))
+    private static let font = {
+        do {
+            return try Font(String(decoding: PackageResources.standard_flf, as: UTF8.self))
+        } catch {
+            // The font is built into the package, so failing to parse it is a bug, not an error
+            // that callers could handle.
+            preconditionFailure("The embedded standard.flf isn't a valid FIGlet font: \(error)")
+        }
+    }()
 
     /// Renders text as ASCII art using the standard FIGlet font.
     ///
